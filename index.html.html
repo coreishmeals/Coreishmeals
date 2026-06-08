@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --oat:#F5F0EA;--parchment:#EDE5DA;--sand:#D4C4A8;--linen:#C4AFA0;
+  --sage:#7BBFAA;--deep-sage:#5E9E8A;--clay:#8B7067;--espresso:#3a3028;
+  --text:#3a3028;--muted:#9e8e7e;--subtle:#7a8c7e;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:var(--oat);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4,.serif{font-family:'DM Serif Display',serif}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,240,234,0.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--sand);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:22px;color:var(--espresso);letter-spacing:0.02em;cursor:pointer}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:20px;transition:all 0.2s;cursor:pointer;font-weight:500}
+.nav-links a:hover,.nav-links a.active{color:var(--espresso);background:var(--parchment)}
+.nav-cta{font-size:12px;letter-spacing:0.08em;text-transform:uppercase;background:var(--espresso);color:var(--oat);padding:9px 20px;border-radius:30px;text-decoration:none;font-weight:500;transition:all 0.2s;cursor:pointer;border:none}
+.nav-cta:hover{background:var(--clay)}
+.page{display:none;min-height:100vh;padding-top:64px}
+.page.active{display:block}
+.hero{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px 40px 60px;gap:60px;max-width:1200px;margin:0 auto}
+.hero-eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--subtle);margin-bottom:20px;font-weight:500}
+.hero h1{font-size:clamp(42px,5.5vw,72px);line-height:1.05;color:var(--espresso);margin-bottom:20px}
+.hero h1 em{color:var(--clay);font-style:italic}
+.hero-desc{font-size:16px;line-height:1.75;color:var(--clay);max-width:440px;margin-bottom:36px;font-weight:300}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-primary{font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;background:var(--espresso);color:var(--oat);padding:14px 28px;border-radius:30px;border:none;cursor:pointer;font-weight:500;transition:all 0.25s}
+.btn-primary:hover{background:var(--clay);transform:translateY(-1px)}
+.btn-ghost{font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;background:transparent;color:var(--espresso);padding:14px 28px;border-radius:30px;border:1px solid var(--sand);cursor:pointer;font-weight:500;transition:all 0.25s}
+.btn-ghost:hover{border-color:var(--espresso);background:var(--parchment)}
+.hero-visual{display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+.hero-card{background:var(--parchment);border-radius:20px;padding:24px 28px;width:100%;max-width:340px;border:0.5px solid var(--sand)}
+.stat-row{display:flex;gap:24px;margin-top:20px}
+.stat{text-align:center}
+.stat-num{font-family:'DM Serif Display',serif;font-size:28px;color:var(--espresso)}
+.stat-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{background:var(--oat);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--muted);letter-spacing:0.06em;border:0.5px solid var(--sand)}
+.pill.green{background:#e8f4ef;color:var(--deep-sage);border-color:#b8ddd2}
+.section{padding:80px 40px;max-width:1200px;margin:0 auto}
+.section-label{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:500}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,44px);color:var(--espresso);line-height:1.15;margin-bottom:16px}
+.section-title em{color:var(--clay);font-style:italic}
+.section-body{font-size:15px;line-height:1.8;color:var(--clay);font-weight:300;max-width:520px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.feature-card{background:var(--parchment);border-radius:20px;padding:28px;border:0.5px solid var(--sand);transition:transform 0.2s}
+.feature-card:hover{transform:translateY(-3px)}
+.feature-icon{width:42px;height:42px;border-radius:12px;background:var(--sage);margin-bottom:18px;display:flex;align-items:center;justify-content:center}
+.feature-icon.clay{background:var(--linen)}
+.feature-icon.espresso{background:var(--espresso)}
+.feature-icon svg{width:20px;height:20px;stroke:white;fill:none;stroke-width:1.5}
+.feature-card h3{font-family:'DM Serif Display',serif;font-size:18px;color:var(--espresso);margin-bottom:8px}
+.feature-card p{font-size:13px;line-height:1.7;color:var(--muted);font-weight:400}
+.divider{border:none;border-top:0.5px solid var(--sand);margin:0}
+.full-divider{max-width:none;margin:0 40px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
+.menu-card{background:var(--parchment);border-radius:20px;overflow:hidden;border:0.5px solid var(--sand);transition:transform 0.2s}
+.menu-card:hover{transform:translateY(-2px)}
+.menu-card-img{height:160px;position:relative;overflow:hidden}
+.menu-card-body{padding:20px 22px}
+.menu-tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.menu-tag{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:20px;font-weight:500}
+.tag-green{background:#e2f0ea;color:var(--deep-sage)}
+.tag-clay{background:#f0e8e4;color:var(--clay)}
+.tag-sand{background:#f0ece4;color:#8a7a60}
+.menu-card h3{font-family:'DM Serif Display',serif;font-size:18px;color:var(--espresso);margin-bottom:6px}
+.menu-card p{font-size:12px;line-height:1.6;color:var(--muted)}
+.menu-card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--sand)}
+.macro-row{display:flex;gap:14px}
+.macro{text-align:center}
+.macro-val{font-family:'DM Serif Display',serif;font-size:16px;color:var(--espresso)}
+.macro-key{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.customize-note{background:var(--espresso);border-radius:16px;padding:24px 28px;margin-top:32px;display:flex;align-items:center;gap:24px}
+.customize-note p{color:rgba(245,240,234,0.75);font-size:14px;line-height:1.7;font-weight:300}
+.customize-note p em{color:var(--oat);font-style:normal;font-weight:500}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:48px}
+.about-img-main{height:320px;background:linear-gradient(160deg,var(--sage) 0%,var(--deep-sage) 100%);border-radius:24px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:24px}
+.about-img-accent{height:140px;background:var(--parchment);border-radius:16px;border:0.5px solid var(--sand);display:flex;align-items:center;padding:20px 24px;gap:16px}
+.value-list{margin-top:32px;display:flex;flex-direction:column;gap:0}
+.value-item{padding:18px 0;border-bottom:0.5px solid var(--sand);display:flex;gap:20px;align-items:flex-start}
+.value-num{font-family:'DM Serif Display',serif;font-size:22px;color:var(--linen);min-width:28px}
+.value-text h4{font-family:'DM Serif Display',serif;font-size:16px;color:var(--espresso);margin-bottom:4px}
+.value-text p{font-size:13px;color:var(--muted);line-height:1.6}
+.form-wrap{max-width:640px;margin:0 auto;padding-top:40px}
+.form-section{background:var(--parchment);border-radius:20px;padding:28px;border:0.5px solid var(--sand);margin-bottom:16px}
+.form-section-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--espresso);margin-bottom:18px}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:11px 14px;border-radius:10px;border:0.5px solid var(--sand);background:var(--oat);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--espresso);outline:none;transition:border 0.2s}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--sage)}
+.form-row textarea{height:90px;resize:vertical}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkbox-group{display:flex;flex-direction:column;gap:8px}
+.checkbox-item{display:flex;align-items:center;gap:10px;cursor:pointer}
+.checkbox-item input[type=checkbox]{accent-color:var(--sage);width:15px;height:15px}
+.checkbox-item span{font-size:13px;color:var(--espresso)}
+.form-submit{width:100%;padding:15px;background:var(--espresso);color:var(--oat);border:none;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-weight:500;transition:all 0.2s;margin-top:8px}
+.form-submit:hover{background:var(--clay)}
+.form-success{display:none;text-align:center;padding:48px 28px}
+.form-success h3{font-family:'DM Serif Display',serif;font-size:28px;color:var(--espresso);margin-bottom:12px}
+.form-success p{color:var(--muted);font-size:14px;line-height:1.7}
+.calc-wrap{max-width:700px;margin:0 auto;padding-top:40px}
+.calc-card{background:var(--parchment);border-radius:24px;padding:36px;border:0.5px solid var(--sand)}
+.calc-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.calc-row{display:flex;flex-direction:column;gap:6px}
+.calc-row label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.calc-row input,.calc-row select{padding:11px 14px;border-radius:10px;border:0.5px solid var(--sand);background:var(--oat);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--espresso);outline:none;transition:border 0.2s;width:100%}
+.calc-row input:focus,.calc-row select:focus{border-color:var(--sage)}
+.calc-btn{width:100%;padding:15px;background:var(--sage);color:white;border:none;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-weight:500;transition:all 0.2s;margin-bottom:28px}
+.calc-btn:hover{background:var(--deep-sage);transform:translateY(-1px)}
+.calc-results{display:none}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.result-card{background:var(--oat);border-radius:16px;padding:20px;text-align:center;border:0.5px solid var(--sand)}
+.result-card.highlight{background:var(--espresso)}
+.result-val{font-family:'DM Serif Display',serif;font-size:32px;color:var(--espresso)}
+.result-card.highlight .result-val{color:var(--oat)}
+.result-lbl{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.result-card.highlight .result-lbl{color:rgba(245,240,234,0.6)}
+.result-note{background:white;border-radius:14px;padding:16px 20px;font-size:13px;line-height:1.7;color:var(--clay);border:0.5px solid var(--sand)}
+.result-note em{color:var(--espresso);font-style:normal;font-weight:500}
+.faq-wrap{max-width:700px;margin:0 auto;padding-top:40px}
+.faq-item{border-bottom:0.5px solid var(--sand);overflow:hidden}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;gap:16px}
+.faq-q h3{font-family:'DM Serif Display',serif;font-size:17px;color:var(--espresso);line-height:1.3}
+.faq-icon{width:28px;height:28px;border-radius:50%;border:0.5px solid var(--sand);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;background:var(--parchment)}
+.faq-icon svg{width:12px;height:12px;stroke:var(--muted);stroke-width:2;transition:transform 0.3s}
+.faq-item.open .faq-icon{background:var(--espresso);border-color:var(--espresso)}
+.faq-item.open .faq-icon svg{stroke:var(--oat);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s}
+.faq-a p{font-size:14px;line-height:1.8;color:var(--muted);padding-bottom:20px}
+footer{background:var(--espresso);padding:60px 40px 40px;margin-top:80px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;margin-bottom:40px}
+.footer-brand h2{font-family:'DM Serif Display',serif;font-size:28px;color:var(--oat);margin-bottom:6px}
+.footer-brand p{font-size:13px;color:rgba(245,240,234,0.5);max-width:240px;line-height:1.7}
+.footer-links h4{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(245,240,234,0.4);margin-bottom:14px}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links ul li{font-size:13px;color:rgba(245,240,234,0.65);cursor:pointer;transition:color 0.2s}
+.footer-links ul li:hover{color:var(--oat)}
+.footer-bottom{border-top:0.5px solid rgba(245,240,234,0.1);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:11px;color:rgba(245,240,234,0.3);letter-spacing:0.06em}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:none}
+.toast{position:fixed;bottom:30px;right:30px;background:var(--espresso);color:var(--oat);padding:14px 22px;border-radius:14px;font-size:13px;transform:translateY(80px);opacity:0;transition:all 0.35s;z-index:999}
+.toast.show{transform:translateY(0);opacity:1}
+.intro{position:fixed;inset:0;background:var(--espresso);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.8s}
+.intro h1{font-family:'DM Serif Display',serif;font-size:48px;color:var(--oat);animation:fadeWords 1.8s forwards}
+@keyframes fadeWords{0%{opacity:0;transform:translateY(10px)}40%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+@media(max-width:760px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:40px 20px;gap:32px}
+  .hero-visual{align-items:stretch}
+  .features{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .section{padding:60px 20px}
+  .calc-inputs{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  footer{padding:40px 20px 30px}
+}
+</style>
+
+<div class="intro" id="intro"><h1>CORE-ish</h1></div>
+
+<nav>
+  <div class="nav-logo" onclick="navigate('home')">CORE-ish</div>
+  <ul class="nav-links">
+    <li><a onclick="navigate('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="navigate('about')" id="nav-about">About</a></li>
+    <li><a onclick="navigate('menu')" id="nav-menu">This Week</a></li>
+    <li><a onclick="navigate('faq')" id="nav-faq">FAQ</a></li>
+    <li><a onclick="navigate('calc')" id="nav-calc">Calculator</a></li>
+  </ul>
+  <button class="nav-cta" onclick="navigate('questionnaire')">Get Started</button>
+</nav>
+
+<div id="toast" class="toast">Thanks! We'll be in touch soon 🌿</div>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">Nassau, Bahamas · Meal Prep</div>
+      <h1>Nourish your<br>body, <em>your way.</em></h1>
+      <p class="hero-desc">Weekly meal prep designed around your goals, your lifestyle, and what actually tastes good. Real food, real portions — personalised to your macros.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="navigate('questionnaire')">Start your plan</button>
+        <button class="btn-ghost" onclick="navigate('menu')">This week's menu</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="section-label" style="margin-bottom:8px;">This week's highlight</div>
+        <h3 class="serif" style="font-size:20px;color:var(--espresso);margin-bottom:10px">Herb-Roasted Salmon Bowl</h3>
+        <div class="pill-row">
+          <div class="pill green">High Protein</div>
+          <div class="pill">~520 kcal</div>
+        </div>
+        <div class="stat-row" style="margin-top:18px">
+          <div class="stat"><div class="stat-num">42g</div><div class="stat-label">Protein</div></div>
+          <div class="stat"><div class="stat-num">28g</div><div class="stat-label">Carbs</div></div>
+          <div class="stat"><div class="stat-num">22g</div><div class="stat-label">Fats</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider full-divider">
+
+  <div class="section">
+    <div class="reveal">
+      <div class="section-label">How it works</div>
+      <div class="section-title">Made for your life,<br><em>not a template.</em></div>
+      <p class="section-body">Every plate comes from our weekly menu — portioned and adjusted to your personal calorie and protein targets. Same great food, your exact macros.</p>
+    </div>
+    <div class="features reveal">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 12h6M9 16h4"/></svg>
+        </div>
+        <h3>Fill your intake form</h3>
+        <p>Tell us your goals, any restrictions, and your calorie & protein targets. Takes two minutes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon clay">
+          <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 4 3 6 5 9h4c2-3 5-5 5-9a7 7 0 00-7-7z"/><path d="M9 17h6"/></svg>
+        </div>
+        <h3>We portion to your macros</h3>
+        <p>Your plates are sized to hit your exact calorie and protein goals — same menu, your numbers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon espresso">
+          <svg viewBox="0 0 24 24"><path d="M3 3h18M3 9h18M9 9v12M15 9v12M3 21h18"/></svg>
+        </div>
+        <h3>Fresh plates, every week</h3>
+        <p>Prepared with care and delivered ready to eat. Just open, heat, and nourish.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider full-divider">
+
+  <div class="section reveal" style="text-align:center;padding-top:60px;padding-bottom:60px">
+    <div class="section-label">Ready to begin?</div>
+    <div class="section-title" style="max-width:500px;margin:0 auto 16px">"This week's menu is<br><em>grounding, nourishing,</em><br>and honestly just really good."</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:32px;font-weight:300">Based in Nassau, Bahamas</p>
+    <button class="btn-primary" onclick="navigate('questionnaire')">Get your personalised plan →</button>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><h2>CORE-ish</h2><p>Nourishing, intentional, real-life meal prep. Nassau, Bahamas.</p></div>
+      <div class="footer-links"><h4>Pages</h4><ul>
+        <li onclick="navigate('about')">About</li>
+        <li onclick="navigate('menu')">This Week's Menu</li>
+        <li onclick="navigate('questionnaire')">Get Started</li>
+        <li onclick="navigate('calc')">Macro Calculator</li>
+        <li onclick="navigate('faq')">FAQ</li>
+      </ul></div>
+      <div class="footer-links"><h4>Contact</h4><ul><li>Nassau, Bahamas</li><li>hello@coreish.com</li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 CORE-ish. All rights reserved.</p><p>nourish · whole · intentional</p></div>
+  </footer>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="section">
+    <div class="section-label">Our story</div>
+    <div class="section-title">Built on real food<br>and <em>real life.</em></div>
+    <div class="about-grid">
+      <div>
+        <div class="about-img-main" style="background:linear-gradient(145deg,#7BBFAA,#5E9E8A)">
+          <div style="background:rgba(58,48,40,0.35);border-radius:14px;padding:16px 20px;backdrop-filter:blur(4px)">
+            <p style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(245,240,234,0.65);margin-bottom:4px">Nassau, Bahamas</p>
+            <p style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--oat)">"Food should feel like a ritual,<br>not a chore."</p>
+          </div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="about-img-accent">
+          <div style="width:44px;height:44px;border-radius:12px;background:var(--sage);flex-shrink:0"></div>
+          <div>
+            <p style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Weekly prep</p>
+            <p style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--espresso)">Portioned to your macros</p>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:8px">
+        <p style="font-size:15px;line-height:1.85;color:var(--clay);font-weight:300;margin-bottom:20px">CORE-ish started with a simple belief: eating well shouldn't require hours in the kitchen or a nutrition degree. It should feel effortless, grounding, and genuinely good.</p>
+        <p style="font-size:15px;line-height:1.85;color:var(--clay);font-weight:300;margin-bottom:20px">We're based in Nassau, Bahamas, and we prepare a fresh weekly menu with every plate portioned to your personal calorie and protein goals.</p>
+        <p style="font-size:15px;line-height:1.85;color:var(--clay);font-weight:300">Think of us as the friend who actually meal preps and makes it look effortless — because it can be.</p>
+        <div class="value-list">
+          <div class="value-item">
+            <div class="value-num">01</div>
+            <div class="value-text"><h4>Intentional over restrictive</h4><p>We believe in nourishing your body, not policing it. No detox language, no guilt.</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">02</div>
+            <div class="value-text"><h4>Real ingredients, real flavour</h4><p>Every dish starts with whole, quality ingredients that taste like someone who cares made them.</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-num">03</div>
+            <div class="value-text"><h4>Your goals, your portions</h4><p>We adjust every plate to your calorie and protein targets — same menu, different macros.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><h2>CORE-ish</h2><p>Nourishing, intentional, real-life meal prep. Nassau, Bahamas.</p></div>
+      <div class="footer-links"><h4>Pages</h4><ul><li onclick="navigate('home')">Home</li><li onclick="navigate('menu')">Menu</li><li onclick="navigate('questionnaire')">Get Started</li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 CORE-ish.</p><p>nourish · whole · intentional</p></div>
+  </footer>
+</div>
+
+<!-- MENU -->
+<div class="page" id="page-menu">
+  <div class="section">
+    <div class="section-label">Week of June 9, 2025</div>
+    <div class="section-title">This week's <em>menu.</em></div>
+    <p class="section-body">Our weekly menu is the foundation — your portions are sized to hit your personal calorie and protein goals.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#7BBFAA,#5E9E8A);display:flex;align-items:center;justify-content:center"><span style="font-size:48px">🥗</span></div>
+        <div class="menu-card-body">
+          <div class="menu-tag-row"><span class="menu-tag tag-green">High Protein</span></div>
+          <h3>Herb-Roasted Salmon Bowl</h3>
+          <p>Atlantic salmon over brown rice with roasted broccoli, edamame, and a lemon-tahini drizzle.</p>
+          <div class="menu-card-footer">
+            <div class="macro-row">
+              <div class="macro"><div class="macro-val">42g</div><div class="macro-key">Protein</div></div>
+              <div class="macro"><div class="macro-val">28g</div><div class="macro-key">Carbs</div></div>
+              <div class="macro"><div class="macro-val">22g</div><div class="macro-key">Fat</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--sage);letter-spacing:0.08em;font-weight:500">~520 kcal</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#C4AFA0,#8B7067);display:flex;align-items:center;justify-content:center"><span style="font-size:48px">🍗</span></div>
+        <div class="menu-card-body">
+          <div class="menu-tag-row"><span class="menu-tag tag-green">High Protein</span></div>
+          <h3>Turmeric Chicken + Quinoa</h3>
+          <p>Golden-spiced chicken breast on herbed quinoa with roasted sweet potato and cucumber-mint salsa.</p>
+          <div class="menu-card-footer">
+            <div class="macro-row">
+              <div class="macro"><div class="macro-val">48g</div><div class="macro-key">Protein</div></div>
+              <div class="macro"><div class="macro-val">42g</div><div class="macro-key">Carbs</div></div>
+              <div class="macro"><div class="macro-val">12g</div><div class="macro-key">Fat</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--sage);letter-spacing:0.08em;font-weight:500">~480 kcal</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#D4C4A8,#C4AFA0);display:flex;align-items:center;justify-content:center"><span style="font-size:48px">🥚</span></div>
+        <div class="menu-card-body">
+          <div class="menu-tag-row"><span class="menu-tag tag-sand">Vegetarian</span><span class="menu-tag tag-green">High Fibre</span></div>
+          <h3>Shakshuka + Sourdough</h3>
+          <p>Slow-simmered tomato and pepper sauce with poached eggs, fresh herbs, and toasted sourdough.</p>
+          <div class="menu-card-footer">
+            <div class="macro-row">
+              <div class="macro"><div class="macro-val">22g</div><div class="macro-key">Protein</div></div>
+              <div class="macro"><div class="macro-val">38g</div><div class="macro-key">Carbs</div></div>
+              <div class="macro"><div class="macro-val">16g</div><div class="macro-key">Fat</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--sage);letter-spacing:0.08em;font-weight:500">~390 kcal</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#5E9E8A,#3a3028);display:flex;align-items:center;justify-content:center"><span style="font-size:48px">🥩</span></div>
+        <div class="menu-card-body">
+          <div class="menu-tag-row"><span class="menu-tag tag-green">High Protein</span><span class="menu-tag tag-sand">Paleo</span></div>
+          <h3>Slow-Cooked Beef + Cauli Mash</h3>
+          <p>Tender braised beef with garlic cauliflower mash, wilted greens, and a rich rosemary jus.</p>
+          <div class="menu-card-footer">
+            <div class="macro-row">
+              <div class="macro"><div class="macro-val">55g</div><div class="macro-key">Protein</div></div>
+              <div class="macro"><div class="macro-val">14g</div><div class="macro-key">Carbs</div></div>
+              <div class="macro"><div class="macro-val">26g</div><div class="macro-key">Fat</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--sage);letter-spacing:0.08em;font-weight:500">~510 kcal</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#EDE5DA,#C4AFA0);display:flex;align-items:center;justify-content:center"><span style="font-size:48px">🌿</span></div>
+        <div class="menu-card-body">
+          <div class="menu-tag-row"><span class="menu-tag tag-sand">Vegetarian</span></div>
+          <h3>Lentil + Roasted Veg Bowl</h3>
+          <p>Green lentils with smoky roasted aubergine, chickpeas, preserved lemon, and a herb-oil dressing.</p>
+          <div class="menu-card-footer">
+            <div class="macro-row">
+              <div class="macro"><div class="macro-val">19g</div><div class="macro-key">Protein</div></div>
+              <div class="macro"><div class="macro-val">52g</div><div class="macro-key">Carbs</div></div>
+              <div class="macro"><div class="macro-val">11g</div><div class="macro-key">Fat</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--sage);letter-spacing:0.08em;font-weight:500">~380 kcal</div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img" style="background:linear-gradient(135deg,#8B7067,#D4C4A8);display:flex;align-items:center;justify-content:center"><span style="font-size:48px">🍤</span></div>
+        <div class="menu-card-body">
+          <div class="menu-tag-row"><span class="menu-tag tag-green">High Protein</span><span class="menu-tag tag-clay">Low Carb</span></div>
+          <h3>Garlic Shrimp + Zoodles</h3>
+          <p>Jumbo shrimp sautéed with garlic and white wine over zucchini noodles with burst cherry tomato.</p>
+          <div class="menu-card-footer">
+            <div class="macro-row">
+              <div class="macro"><div class="macro-val">36g</div><div class="macro-key">Protein</div></div>
+              <div class="macro"><div class="macro-val">10g</div><div class="macro-key">Carbs</div></div>
+              <div class="macro"><div class="macro-val">14g</div><div class="macro-key">Fat</div></div>
+            </div>
+            <div style="font-size:11px;color:var(--sage);letter-spacing:0.08em;font-weight:500">~310 kcal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="customize-note">
+      <div style="width:48px;height:48px;border-radius:14px;background:var(--sage);flex-shrink:0;display:flex;align-items:center;justify-content:center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5"><path d="M12 2a7 7 0 00-7 7c0 4 3 6 5 9h4c2-3 5-5 5-9a7 7 0 00-7-7z"/></svg>
+      </div>
+      <p>This is our weekly menu — <em>everyone eats the same dishes.</em> What changes is the portion size. Each plate is adjusted to hit your individual calorie and protein targets. <em>Fill out the intake form</em> to get your personalised portions.</p>
+      <button class="btn-primary" onclick="navigate('questionnaire')" style="flex-shrink:0">Get my plan</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand"><h2>CORE-ish</h2><p>Nourishing, intentional, real-life meal prep. Nassau, Bahamas.</p></div>
+      <div class="footer-links"><h4>Pages</h4><ul><li onclick="navigate('home')">Home</li><li onclick="navigate('about')">About</li><li onclick="navigate('questionnaire')">Get Started</li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 CORE-ish.</p><p>nourish · whole · intentional</p></div>
+  </footer>
+</div>
+
+<!-- QUESTIONNAIRE -->
+<div class="page" id="page-questionnaire">
+  <div class="section" style="padding-bottom:0">
+    <div class="section-label">Intake form</div>
+    <div class="section-title">Let's personalise<br>your <em>plan.</em></div>
+    <p class="section-body">Fill this in and we'll portion your weekly meals to your exact calorie and protein goals.</p>
+  </div>
+  <div class="form-wrap" id="form-container">
+    <div class="form-section">
+      <div class="form-section-title">Your details</div>
+      <div class="form-grid-2">
+        <div class="form-row"><label>First name</label><input type="text" placeholder="Alicia"></div>
+        <div class="form-row"><label>Last name</label><input type="text" placeholder="Johnson"></div>
+      </div>
+      <div class="form-row"><label>Phone number</label><input type="tel" placeholder="+1 (242) 555-0100"></div>
+      <div class="form-row"><label>Email address</label><input type="email" placeholder="hello@email.com"></div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">Your nutrition goals</div>
+      <div class="form-grid-2">
+        <div class="form-row"><label>Daily calorie goal (kcal)</label><input type="number" placeholder="e.g. 1800"></div>
+        <div class="form-row"><label>Daily protein goal (g)</label><input type="number" placeholder="e.g. 130"></div>
+      </div>
+      <div class="form-row"><label>Primary goal</label>
+        <select>
+          <option value="">Select your goal...</option>
+          <option>Fat loss & body composition</option>
+          <option>Muscle building & strength</option>
+          <option>Maintenance & balanced eating</option>
+          <option>General health & energy</option>
+          <option>Not sure — help me figure it out</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">Food preferences & restrictions</div>
+      <div class="form-row"><label>Do any apply?</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox"><span>Vegetarian</span></label>
+          <label class="checkbox-item"><input type="checkbox"><span>Vegan</span></label>
+          <label class="checkbox-item"><input type="checkbox"><span>Nut allergy</span></label>
+          <label class="checkbox-item"><input type="checkbox"><span>Shellfish allergy</span></label>
+        </div>
+      </div>
+      <div class="form-row" style="margin-top:14px"><label>Other restrictions or dislikes</label><textarea placeholder="e.g. I don't eat pork, or I really dislike cilantro..."></textarea></div>
+    </div>
+    <div class="form-section">
+      <div class="form-section-title">A little more about you</div>
+      <div class="form-row"><label>How many meals per day?</label>
+        <select>
+          <option value="">Select...</option>
+          <option>1 meal per day</option>
+          <option>2 meals per day</option>
+        </select>
+      </div>
+      <div class="form-row"><label>Anything else we should know?</label><textarea placeholder="Lifestyle, schedule, preferences — anything helps us prep better for you."></textarea></div>
+    </div>
+    <button class="form-submit" onclick="submitForm()">Send my intake form →</button>
+    <div style="height:40px"></div>
+  </div>
+  <div class="form-success" id="form-success">
+    <div style="width:60px;height:60px;border-radius:50%;background:var(--parchment);border:0.5px solid var(--sand);display:flex;align-items:center;justify-content:center;margin:0 auto 20px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7BBFAA" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>You're on your way.</h3>
+    <p>We've received your intake form and will be in touch within 24 hours with your personalised plan.</p>
+    <button class="btn-ghost" onclick="navigate('home')" style="margin-top:24px">Back to home</button>
+  </div>
+</div>
+
+<!-- CALCULATOR -->
+<div class="page" id="page-calc">
+  <div class="section" style="padding-bottom:0">
+    <div class="section-label">Free tool</div>
+    <div class="section-title">Find your <em>numbers.</em></div>
+    <p class="section-body">Not sure what your calorie or protein goal should be? Use this to get a personalised starting point.</p>
+  </div>
+  <div class="calc-wrap">
+    <div class="calc-card">
+      <div class="calc-inputs">
+        <div class="calc-row"><label>Age</label><input type="number" id="c-age" placeholder="28" min="15" max="90"></div>
+        <div class="calc-row"><label>Sex</label>
+          <select id="c-sex"><option value="f">Female</option><option value="m">Male</option></select>
+        </div>
+        <div class="calc-row"><label>Height (ft / in)</label>
+          <div style="display:flex;gap:8px">
+            <input type="number" id="c-ft" placeholder="5" min="3" max="7" style="width:50%">
+            <input type="number" id="c-in" placeholder="5" min="0" max="11" style="width:50%">
+          </div>
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <span style="font-size:11px;color:var(--muted);width:50%;text-align:center">ft</span>
+            <span style="font-size:11px;color:var(--muted);width:50%;text-align:center">in</span>
+          </div>
+        </div>
+        <div class="calc-row"><label>Weight (lbs)</label><input type="number" id="c-lbs" placeholder="145" min="66" max="550"></div>
+      </div>
+      <div class="calc-row" style="margin-bottom:24px"><label>Activity level</label>
+        <select id="c-activity">
+          <option value="1.2">Sedentary (desk job, little exercise)</option>
+          <option value="1.375">Lightly active (1–3 days/week)</option>
+          <option value="1.55" selected>Moderately active (3–5 days/week)</option>
+          <option value="1.725">Very active (6–7 days/week)</option>
+          <option value="1.9">Athlete / physical job</option>
+        </select>
+      </div>
+      <div class="calc-row" style="margin-bottom:24px"><label>Goal</label>
+        <select id="c-goal">
+          <option value="cut">Fat loss (slight deficit)</option>
+          <option value="maintain" selected>Maintenance</option>
+          <option value="build">Muscle building (slight surplus)</option>
+        </select>
+      </div>
+      <button class="calc-btn" onclick="calcMacros()">Calculate my macros</button>
+      <div class="calc-results" id="calc-results">
+        <div class="result-grid">
+          <div class="result-card highlight"><div class="result-val" id="r-cal">—</div><div class="result-lbl">Daily calories</div></div>
+          <div class="result-card"><div class="result-val" id="r-pro">—</div><div class="result-lbl">Protein (g)</div></div>
+          <div class="result-card"><div class="result-val" id="r-carb">—</div><div class="result-lbl">Carbs (g)</div></div>
+        </div>
+        <div class="result-note" id="r-note"></div>
+        <button class="btn-primary" onclick="navigate('questionnaire')" style="margin-top:20px;width:100%">Use these for my meal plan →</button>
+      </div>
+    </div>
+  </div>
+  <div style="height:80px"></div>
+</div>
+
+<!-- FAQ -->
+<div class="page" id="page-faq">
+  <div class="section" style="padding-bottom:0">
+    <div class="section-label">Questions</div>
+    <div class="section-title">Everything you<br><em>want to know.</em></div>
+  </div>
+  <div class="faq-wrap" id="faq-list"></div>
+  <div style="height:80px"></div>
+</div>
+
+<script>
+setTimeout(()=>{
+  const intro=document.getElementById('intro');
+  intro.style.opacity='0';
+  setTimeout(()=>intro.style.display='none',800);
+},1800);
+
+function navigate(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const navEl=document.getElementById('nav-'+page);
+  if(navEl)navEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  initReveal();
+}
+
+function initReveal(){
+  setTimeout(()=>{
+    document.querySelectorAll('.reveal').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight)el.classList.add('visible');
+    });
+  },100);
+  window.onscroll=()=>{
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight-60)el.classList.add('visible');
+    });
+  };
+}
+initReveal();
+
+function submitForm(){
+  document.getElementById('form-container').style.display='none';
+  document.getElementById('form-success').style.display='block';
+  showToast();
+}
+function showToast(){
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+function calcMacros(){
+  const age=parseFloat(document.getElementById('c-age').value)||28;
+  const sex=document.getElementById('c-sex').value;
+  const ft=parseFloat(document.getElementById('c-ft').value)||5;
+  const inches=parseFloat(document.getElementById('c-in').value)||5;
+  const lbs=parseFloat(document.getElementById('c-lbs').value)||145;
+  const totalInches=(ft*12)+inches;
+  const cm=totalInches*2.54;
+  const kg=lbs*0.453592;
+  const act=parseFloat(document.getElementById('c-activity').value);
+  const goal=document.getElementById('c-goal').value;
+  let bmr=sex==='m'?(10*kg)+(6.25*cm)-(5*age)+5:(10*kg)+(6.25*cm)-(5*age)-161;
+  let tdee=Math.round(bmr*act);
+  let cals=goal==='cut'?Math.round(tdee-300):goal==='build'?Math.round(tdee+200):tdee;
+  let protein=Math.round(kg*2);
+  let carbs=Math.round((cals*0.4)/4);
+  document.getElementById('r-cal').textContent=cals.toLocaleString();
+  document.getElementById('r-pro').textContent=protein+'g';
+  document.getElementById('r-carb').textContent=carbs+'g';
+  const goalText={cut:'a 300 kcal daily deficit to support gradual fat loss',maintain:'maintenance — eating to fuel your activity level',build:'a modest 200 kcal surplus to support muscle growth'};
+  document.getElementById('r-note').innerHTML=`These numbers are a <em>starting point</em> based on your stats and ${goalText[goal]}. Protein is set at 2g per kg of body weight — a solid target for most goals. Adjust by 100–150 kcal if needed after a week.`;
+  document.getElementById('calc-results').style.display='block';
+}
+
+const faqs=[
+  {q:'Where are you based and do you deliver?',a:'We\'re based in Nassau, Bahamas. We currently offer local delivery and pickup across New Providence. Reach out via the intake form and we\'ll confirm your area.'},
+  {q:'How does the macro personalisation work?',a:'After you fill in the intake form with your calorie and protein goals, we adjust your portion sizes to hit your exact targets. Everyone eats the same weekly menu — what changes is how much is on your plate.'},
+  {q:'How far in advance do I need to order?',a:'We ask for orders by Thursday evening for the following week\'s prep, which is ready for delivery or pickup on Sunday or Monday. We prep in batches so your food is always fresh.'},
+  {q:'How long does the food stay fresh?',a:'All meals are prepped fresh and will last 4–5 days refrigerated. We package everything in airtight containers and label each meal with the prep date. Some meals can also be frozen.'},
+  {q:'What if I have food allergies or a specific restriction?',a:'Fill in your restrictions in detail on the intake form and we\'ll confirm before the week starts whether we can accommodate them. We never substitute without telling you.'},
+  {q:'Can I order just a few meals rather than a full week?',a:'Yes! We offer flexible plans. You can order as few as 3 meals or as many as you need for the week. Just let us know in the intake form what works for you.'},
+  {q:'Do you cater for weight loss goals?',a:'Absolutely — we support clients across all goals including fat loss, muscle building, maintenance, and general wellness. We frame everything around nourishment and realistic targets, not restriction.'},
+  {q:'How do I know my macros are accurate?',a:'We calculate each portion using verified nutritional data. The macros shown on the menu are base estimates — your personalised plan will reflect your actual targets.'},
+];
+const faqList=document.getElementById('faq-list');
+faqs.forEach((f,i)=>{
+  const item=document.createElement('div');
+  item.className='faq-item';
+  item.innerHTML=`<div class="faq-q" onclick="toggleFaq(${i})"><h3>${f.q}</h3><div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></div></div><div class="faq-a" id="faq-a-${i}"><p>${f.a}</p></div>`;
+  faqList.appendChild(item);
+});
+function toggleFaq(i){
+  const item=document.querySelectorAll('.faq-item')[i];
+  const ans=document.getElementById('faq-a-'+i);
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach((el,j)=>{
+    el.classList.remove('open');
+    document.getElementById('faq-a-'+j).style.maxHeight='0';
+  });
+  if(!isOpen){item.classList.add('open');ans.style.maxHeight='200px';}
+}
+</script>
